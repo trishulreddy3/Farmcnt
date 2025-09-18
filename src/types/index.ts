@@ -1,0 +1,130 @@
+export interface User {
+  uid: string;
+  email: string;
+  displayName: string;
+  photoURL?: string;
+  role: 'farmer' | 'buyer';
+  createdAt: Date;
+  updatedAt: Date;
+  profile: FarmerProfile | BuyerProfile;
+}
+
+export interface FarmerProfile {
+  farmName: string;
+  location: {
+    address: string;
+    coordinates: {
+      lat: number;
+      lng: number;
+    };
+  };
+  farmSize: string;
+  certifications: string[];
+  experience: number;
+  bio: string;
+  phone: string;
+}
+
+export interface BuyerProfile {
+  companyName: string;
+  businessType: string;
+  location: {
+    address: string;
+    coordinates: {
+      lat: number;
+      lng: number;
+    };
+  };
+  bio: string;
+  phone: string;
+}
+
+export interface Crop {
+  id: string;
+  farmerId: string;
+  farmerName: string;
+  cropName: string;
+  variety: string;
+  quantity: number;
+  unit: string;
+  pricePerUnit: number;
+  isOrganic: boolean;
+  harvestDate: Date;
+  expiryDate: Date;
+  location: {
+    address: string;
+    coordinates: {
+      lat: number;
+      lng: number;
+    };
+  };
+  images: string[];
+  description: string;
+  certifications: string[];
+  status: 'available' | 'reserved' | 'sold';
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface Contract {
+  id: string;
+  buyerId: string;
+  buyerName: string;
+  cropType: string;
+  variety?: string;
+  quantity: number;
+  unit: string;
+  maxPricePerUnit: number;
+  requiredBy: Date;
+  isOrganicRequired: boolean;
+  location: {
+    address: string;
+    coordinates: {
+      lat: number;
+      lng: number;
+    };
+  };
+  description: string;
+  status: 'open' | 'negotiating' | 'closed';
+  responses: ContractResponse[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ContractResponse {
+  id: string;
+  farmerId: string;
+  farmerName: string;
+  pricePerUnit: number;
+  availableQuantity: number;
+  message: string;
+  status: 'pending' | 'accepted' | 'rejected';
+  createdAt: Date;
+}
+
+export interface ChatRoom {
+  id: string;
+  participants: {
+    farmerId: string;
+    farmerName: string;
+    buyerId: string;
+    buyerName: string;
+  };
+  lastMessage?: {
+    text: string;
+    senderId: string;
+    timestamp: Date;
+  };
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface Message {
+  id: string;
+  chatRoomId: string;
+  senderId: string;
+  senderRole: 'farmer' | 'buyer';
+  text: string;
+  timestamp: Date;
+  read: boolean;
+}
